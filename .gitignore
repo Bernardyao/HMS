@@ -1,0 +1,128 @@
+# ============================================
+# HMS Project Root .gitignore
+# ============================================
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE and editor files
+.idea/
+*.iml
+.sublime-*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.orig
+
+# Logs
+*.log
+logs/
+
+# AI assistant directories
+.copilot/
+.claude/
+.trae/
+.gemini/
+.opencode/
+
+# Generated reports and audit files (temporary AI/audit outputs)
+DOCS.md
+DOCUMENTATION_FINAL_STATUS.md
+FULL_RELEASE_AUDIT_REPORT.md
+FULL_TEST_REPORT.md
+FULL_TEST_REPORT_COMPLETE.md
+GITIGNORE_FIX_COMPLETE.md
+GITIGNORE_REVIEW_REPORT.md
+REAL_ENV_TEST_REPORT.md
+HMS_DEEP_REVIEW_REPORT.md
+*_REVIEW_REPORT.md
+*_AUDIT_REPORT.md
+*_TEST_REPORT*.md
+
+# CI/CD local overrides
+.github/local/
+
+# ============================================
+# Frontend (HMS-Frontend)
+# ============================================
+HMS-Frontend/node_modules/
+HMS-Frontend/.next/
+HMS-Frontend/out/
+HMS-Frontend/build/
+HMS-Frontend/coverage/
+HMS-Frontend/playwright-report/
+HMS-Frontend/test-results/
+HMS-Frontend/*.tsbuildinfo
+HMS-Frontend/.vercel
+HMS-Frontend/npm-debug.log*
+HMS-Frontend/yarn-debug.log*
+HMS-Frontend/yarn-error.log*
+HMS-Frontend/.pnpm-debug.log*
+HMS-Frontend/.vscode/
+HMS-Frontend/.husky/
+HMS-Frontend/.gemini/
+HMS-Frontend/.opencode/
+
+# ============================================
+# Backend (HMS-backend)
+# ============================================
+HMS-backend/build/
+HMS-backend/.gradle/
+HMS-backend/out/
+HMS-backend/bin/
+HMS-backend/*.class
+HMS-backend/logs/
+HMS-backend/backups/
+HMS-backend/*.sql.gz
+HMS-backend/.project
+HMS-backend/.classpath
+HMS-backend/.settings/
+HMS-backend/.factorypath
+HMS-backend/.vscode/
+HMS-backend/.idea/
+HMS-backend/deploy/ssl/*
+!HMS-backend/deploy/ssl/.gitkeep
+HMS-backend/src/main/resources/docs/
+HMS-backend/src/main/resources/swagger/*.md
+HMS-backend/.gemini/
+HMS-backend/.opencode/
+
+# ============================================
+# Docs (generated/temporary)
+# ============================================
+docs/*.tmp
+docs/*.bak
+docs/90-archive/
+
+# ============================================
+# Tools
+# ============================================
+tools/**/node_modules/
+tools/**/.cache/
+tools/cleanup/node_modules/
+tools/**/.vscode/
+tools/**/.idea/
+
+# ============================================
+# Docker
+# ============================================
+.docker/
+docker-compose.override.yml
+
+# ============================================
+# Testing
+# ============================================
+*.junit.xml
+*.e2e-results/
+.nyc_output/

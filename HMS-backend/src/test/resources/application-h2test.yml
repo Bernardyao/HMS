@@ -1,0 +1,53 @@
+# ============================================================
+# H2 In-Memory Test Configuration (快速单元测试)
+# ============================================================
+# 使用H2内存数据库，无需外部PostgreSQL
+# 适用于：单元测试、快速验证、CI流水线
+
+server:
+  port: 8081
+
+spring:
+  # H2 数据源配置（内存模式）
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 30000
+
+  # JPA/Hibernate 配置（H2兼容）
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop  # 测试用：启动时创建表，结束时删除
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: false
+
+  # 禁用Flyway（H2模式使用自动DDL）
+  flyway:
+    enabled: false
+
+  # 禁用Spring Security（单元测试）
+  security:
+    filter:
+      order: 10
+
+# JWT配置（测试用）
+jwt:
+  secret: test-secret-key-for-unit-testing-only-32chars
+  expiration: 86400000
+
+# 日志配置（减少测试日志噪音）
+logging:
+  level:
+    root: WARN
+    com.his: INFO
+    org.hibernate.SQL: WARN
+    org.springframework.test: WARN
+    org.h2: WARN

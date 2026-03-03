@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    "oh-my-opencode@latest"
+  ],
+  "lsp": {
+    "java": {
+      "command": ["/Users/ping/bin/jdtls", "--data", "/Users/ping/.cache/jdtls-workspace"],
+      "extensions": [".java"]
+    }
+  }
+}

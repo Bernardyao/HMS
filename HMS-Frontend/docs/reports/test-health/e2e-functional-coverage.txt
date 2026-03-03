@@ -1,0 +1,3 @@
+overall=100.0%
+pages=100.0% journeys=100.0%
+pagesCovered=12/12 journeysCovered=10/7

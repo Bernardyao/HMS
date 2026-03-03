@@ -1,0 +1,113 @@
+name: Nightly Real E2E
+
+on:
+  schedule:
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: nightly-real-e2e
+  cancel-in-progress: true
+
+jobs:
+  real-e2e:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: hms_real_e2e
+          POSTGRES_USER: hms_real_e2e
+          POSTGRES_PASSWORD: hms_real_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U hms_real_e2e -d hms_real_e2e"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: HMS-Frontend/package-lock.json
+
+      - name: Install frontend deps
+        working-directory: HMS-Frontend
+        run: npm ci
+
+      - name: Install Playwright (Chromium)
+        working-directory: HMS-Frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: Migrate database
+        working-directory: HMS-backend
+        env:
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/hms_real_e2e
+          SPRING_DATASOURCE_USERNAME: hms_real_e2e
+          SPRING_DATASOURCE_PASSWORD: hms_real_e2e
+        run: ./gradlew flywayMigrate -Dspring.flyway.locations=classpath:db/migration -Dspring.flyway.baseline-on-migrate=true --no-daemon
+
+      - name: Seed E2E users
+        env:
+          PGPASSWORD: hms_real_e2e
+        run: psql -h localhost -p 5432 -U hms_real_e2e -d hms_real_e2e -f HMS-backend/scripts/seed-real-e2e.sql
+
+      - name: Start backend
+        working-directory: HMS-backend
+        env:
+          SPRING_PROFILES_ACTIVE: dev,local-dev
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/hms_real_e2e
+          SPRING_DATASOURCE_USERNAME: hms_real_e2e
+          SPRING_DATASOURCE_PASSWORD: hms_real_e2e
+          JWT_SECRET: local-dev-jwt-secret-change-me-32chars-min
+          HMS_DEFAULT_PASSWORD: admin123
+        run: |
+          nohup ./gradlew bootRun --no-daemon > backend.log 2>&1 &
+          for i in {1..60}; do
+            if curl -fsS http://localhost:8080/actuator/health > /dev/null; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Backend did not become healthy in time"
+          tail -n 200 backend.log
+          exit 1
+
+      - name: Run Real E2E (chromium)
+        working-directory: HMS-Frontend
+        env:
+          E2E_MODE: real
+          E2E_PASSWORD: admin123
+          NEXT_PUBLIC_API_URL: http://localhost:8080
+        run: npm run test:e2e:real -- --project=chromium
+
+      - name: Upload backend log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-log
+          path: HMS-backend/backend.log
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-e2e-reports
+          path: |
+            HMS-Frontend/docs/reports/test-health/**
+            HMS-Frontend/playwright-report/**
+            HMS-Frontend/test-results/**

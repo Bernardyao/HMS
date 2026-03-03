@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-02-12T14:09:41.425Z",
+  "coveredPages": [
+    "/admin",
+    "/admin/audit-logs",
+    "/admin/reports",
+    "/admin/users",
+    "/cashier",
+    "/cashier/settlement",
+    "/doctor",
+    "/doctor/records",
+    "/login",
+    "/nurse",
+    "/nurse/registration/new",
+    "/pharmacist"
+  ],
+  "coveredJourneys": [
+    "医生-接诊并保存病历",
+    "护士-患者查询",
+    "护士-现场挂号",
+    "收费-结算收费",
+    "登录成功",
+    "管理员-用户管理可用",
+    "药师-待发药列表"
+  ],
+  "pages": {
+    "coveredWeight": 24,
+    "totalWeight": 24,
+    "percent": 1,
+    "missing": []
+  },
+  "journeys": {
+    "coveredWeight": 28,
+    "totalWeight": 28,
+    "percent": 1,
+    "missing": []
+  },
+  "overallPercent": 1
+}

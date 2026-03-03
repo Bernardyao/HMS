@@ -1,0 +1,96 @@
+<testsuites id="" name="" tests="26" failures="0" skipped="0" errors="0" time="66.153327">
+<testsuite name="admin-core-pages.spec.ts" timestamp="2026-02-12T14:08:36.433Z" hostname="chromium" tests="1" failures="0" skipped="0" time="4.434" errors="0">
+<testcase name="管理员-核心页面 › 可以访问审计日志与报表页面" classname="admin-core-pages.spec.ts" time="4.434">
+</testcase>
+</testsuite>
+<testsuite name="admin-users-page.spec.ts" timestamp="2026-02-12T14:08:36.433Z" hostname="chromium" tests="1" failures="0" skipped="0" time="3.148" errors="0">
+<testcase name="管理员-用户管理页面 › 可以打开用户管理并看到列表区域" classname="admin-users-page.spec.ts" time="3.148">
+</testcase>
+</testsuite>
+<testsuite name="auth.spec.ts" timestamp="2026-02-12T14:08:36.433Z" hostname="chromium" tests="2" failures="0" skipped="0" time="4.669" errors="0">
+<testcase name="认证流程 › 登录功能 › 护士角色可以成功登录" classname="auth.spec.ts" time="2.312">
+</testcase>
+<testcase name="认证流程 › 登录功能 › 医生角色可以成功登录" classname="auth.spec.ts" time="2.357">
+</testcase>
+</testsuite>
+<testsuite name="cashier-settlement-page.spec.ts" timestamp="2026-02-12T14:08:36.433Z" hostname="chromium" tests="1" failures="0" skipped="0" time="2.84" errors="0">
+<testcase name="收费-日结算报表 › 可以查看日结算统计" classname="cashier-settlement-page.spec.ts" time="2.84">
+</testcase>
+</testsuite>
+<testsuite name="cashier-workstation-simple.spec.ts" timestamp="2026-02-12T14:08:36.433Z" hostname="chromium" tests="5" failures="0" skipped="0" time="12.674" errors="0">
+<testcase name="收费员工作站 - 基础功能 › 收费员工作站页面加载正确" classname="cashier-workstation-simple.spec.ts" time="2.385">
+</testcase>
+<testcase name="收费员工作站 - 基础功能 › 收费员可以查看待收费账单" classname="cashier-workstation-simple.spec.ts" time="2.603">
+</testcase>
+<testcase name="收费员工作站 - 基础功能 › 收费员可以切换 Tabs" classname="cashier-workstation-simple.spec.ts" time="2.527">
+</testcase>
+<testcase name="收费员工作站 - 基础功能 › 刷新按钮可以重新加载数据" classname="cashier-workstation-simple.spec.ts" time="2.562">
+<system-out>
+<![CDATA[收费员工作站刷新按钮测试完成
+]]>
+</system-out>
+</testcase>
+<testcase name="收费员工作站 - 基础功能 › 统计卡片显示正确" classname="cashier-workstation-simple.spec.ts" time="2.597">
+<system-out>
+<![CDATA[收费员工作站统计卡片测试完成
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="doctor-records-page.spec.ts" timestamp="2026-02-12T14:08:36.433Z" hostname="chromium" tests="1" failures="0" skipped="0" time="2.583" errors="0">
+<testcase name="医生-病历管理页面 › 可以打开病历管理页面" classname="doctor-records-page.spec.ts" time="2.583">
+</testcase>
+</testsuite>
+<testsuite name="doctor-workstation-simple.spec.ts" timestamp="2026-02-12T14:08:36.433Z" hostname="chromium" tests="6" failures="0" skipped="0" time="15.235" errors="0">
+<testcase name="医生工作站 - 基础功能 › 医生工作站页面加载正确" classname="doctor-workstation-simple.spec.ts" time="2.575">
+</testcase>
+<testcase name="医生工作站 - 基础功能 › 医生可以查看候诊患者列表" classname="doctor-workstation-simple.spec.ts" time="2.659">
+</testcase>
+<testcase name="医生工作站 - 基础功能 › 空状态时显示提示信息" classname="doctor-workstation-simple.spec.ts" time="2.595">
+</testcase>
+<testcase name="医生工作站 - 基础功能 › 医生可以点击接诊按钮" classname="doctor-workstation-simple.spec.ts" time="2.713">
+<system-out>
+<![CDATA[接诊按钮点击成功
+]]>
+</system-out>
+</testcase>
+<testcase name="医生工作站 - 基础功能 › 刷新按钮可以重新加载数据" classname="doctor-workstation-simple.spec.ts" time="2.363">
+<system-out>
+<![CDATA[刷新按钮测试完成
+]]>
+</system-out>
+</testcase>
+<testcase name="医生工作站 - 基础功能 › 医生工作站响应式布局" classname="doctor-workstation-simple.spec.ts" time="2.33">
+</testcase>
+</testsuite>
+<testsuite name="nurse-patient-search-page.spec.ts" timestamp="2026-02-12T14:08:36.433Z" hostname="chromium" tests="1" failures="0" skipped="0" time="2.532" errors="0">
+<testcase name="护士-患者查询页面 › 可以搜索并看到患者卡片" classname="nurse-patient-search-page.spec.ts" time="2.532">
+</testcase>
+</testsuite>
+<testsuite name="nurse-registration-journey.spec.ts" timestamp="2026-02-12T14:08:36.433Z" hostname="chromium" tests="1" failures="0" skipped="0" time="3.917" errors="0">
+<testcase name="护士-现场挂号 › 可以完成现场挂号并返回工作站" classname="nurse-registration-journey.spec.ts" time="3.917">
+</testcase>
+</testsuite>
+<testsuite name="pharmacist-workstation-simple.spec.ts" timestamp="2026-02-12T14:08:36.433Z" hostname="chromium" tests="4" failures="0" skipped="0" time="9.904" errors="0">
+<testcase name="药师工作站 - 基础功能 › 药师工作站页面加载正确" classname="pharmacist-workstation-simple.spec.ts" time="2.391">
+</testcase>
+<testcase name="药师工作站 - 基础功能 › 药师可以查看待发药处方列表" classname="pharmacist-workstation-simple.spec.ts" time="2.659">
+</testcase>
+<testcase name="药师工作站 - 基础功能 › 药师可以切换 Tabs" classname="pharmacist-workstation-simple.spec.ts" time="2.475">
+</testcase>
+<testcase name="药师工作站 - 基础功能 › 刷新按钮可以重新加载数据" classname="pharmacist-workstation-simple.spec.ts" time="2.379">
+<system-out>
+<![CDATA[药师工作站刷新按钮测试完成
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="smoke.spec.ts" timestamp="2026-02-12T14:08:36.433Z" hostname="chromium" tests="3" failures="0" skipped="0" time="1.387" errors="0">
+<testcase name="冒烟测试 › 首页可以访问并重定向到登录页" classname="smoke.spec.ts" time="0.582">
+</testcase>
+<testcase name="冒烟测试 › 登录页面可以正常加载" classname="smoke.spec.ts" time="0.447">
+</testcase>
+<testcase name="冒烟测试 › 响应式设计 - 移动端适配" classname="smoke.spec.ts" time="0.358">
+</testcase>
+</testsuite>
+</testsuites>

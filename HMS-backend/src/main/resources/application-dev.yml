@@ -1,0 +1,95 @@
+# ============================================================
+# Development Environment Configuration
+# ============================================================
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  # 开发环境显示详细错误信息
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: always
+    include-exception: true
+
+# JWT配置（开发环境）
+jwt:
+  secret: ${JWT_SECRET:local-dev-jwt-secret-change-me-32chars-min}
+
+spring:
+  # 数据源配置 - 开发环境
+  # 【安全提示】建议使用环境变量配置数据库密码
+  datasource:
+    url: jdbc:postgresql://localhost:5432/his_project
+    username: ${DB_USERNAME:his_user}
+    password: ${DB_PASSWORD:his_password}
+    driver-class-name: org.postgresql.Driver
+    # HikariCP 连接池配置
+    connection-timeout: 30000
+    connection-test-query: SELECT 1
+
+  # JPA/Hibernate 配置 - 开发环境
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        generate_statistics: false
+
+  # 开发工具配置
+  devtools:
+    restart:
+      enabled: true
+    livereload:
+      enabled: true
+
+# ============================================================
+# Swagger/Knife4j 配置 - 开发环境
+# ============================================================
+# 覆盖公共配置，启用Swagger和Knife4j
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+knife4j:
+  enable: true
+  production: false
+
+app:
+  # CORS 配置 - 开发环境
+  cors:
+    # 允许的前端应用源（开发环境允许所有localhost端口）
+    allowed-origins: http://localhost:*,http://127.0.0.1:*
+  swagger:
+    # 启用 Swagger（开发环境）
+    enabled: true
+    # 不需要认证（方便开发调试，可以改为true增强安全性）
+    require-auth: false
+    # 允许访问的角色（如果require-auth=true时生效）
+    allowed-roles:
+      - ADMIN
+      - DEVELOPER
+      - DOCTOR
+      - NURSE
+      - PHARMACIST
+    # 生产环境警告
+    warn-on-production: true
+
+# ============================================================
+# Actuator 配置 - 开发环境
+# ============================================================
+# 开发环境可暴露更多端点用于调试
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env,beans
+  endpoint:
+    health:
+      show-details: always

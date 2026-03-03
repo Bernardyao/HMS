@@ -1,0 +1,93 @@
+{
+  "trashDir": ".cleanup_trash",
+  "keepDays": 7,
+  "ignoreDirs": [
+    ".git",
+    ".cleanup_trash"
+  ],
+  "protectedGlobs": [
+    "**/package.json",
+    "**/package-lock.json",
+    "**/pnpm-lock.yaml",
+    "**/yarn.lock",
+    "**/tsconfig*.json",
+    "**/next.config.*",
+    "**/eslint.config.*",
+    "**/.env",
+    "**/.env.*",
+    "**/.env.local",
+    "**/gradlew",
+    "**/gradlew.bat",
+    "**/gradle/wrapper/**",
+    "**/build.gradle",
+    "**/settings.gradle",
+    "**/application*.yml",
+    "**/application*.yaml",
+    "**/logback-spring.xml",
+    "**/Dockerfile",
+    "**/docker-compose*.yml",
+    "**/src/**",
+    "HMS-backend/src/main/resources/db/migration/**",
+    "HMS-Frontend/public/**"
+  ],
+  "deleteGlobs": [
+    "**/*.tmp",
+    "**/*.swp",
+    "**/*.log",
+    "**/.DS_Store",
+    "**/Thumbs.db",
+    "**/.idea/**",
+    "**/.vscode/**",
+    "**/*.iml",
+    "HMS-Frontend/.next/**",
+    "HMS-Frontend/node_modules/**",
+    "HMS-Frontend/coverage/**",
+    "HMS-Frontend/playwright-report/**",
+    "HMS-Frontend/test-results/**",
+    "HMS-Frontend/out/**",
+    "HMS-Frontend/build/**",
+    "HMS-Frontend/dist/**",
+    "HMS-backend/build/**",
+    "HMS-backend/.gradle/**",
+    "**/out/**",
+    "**/bin/**"
+  ],
+  "quarantineGlobs": [
+    ".trae/**",
+    "**/.claude/**",
+    "**/.agents/**",
+    "HMS-backend/.sisyphus/**",
+    "HMS-backend/.jules/**"
+  ],
+  "referenceScan": {
+    "sourceRoots": [
+      "HMS-Frontend/src",
+      "HMS-backend/src"
+    ],
+    "searchFileGlobs": [
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.js",
+      "**/*.jsx",
+      "**/*.java",
+      "**/*.yml",
+      "**/*.yaml",
+      "**/*.xml",
+      "**/*.properties",
+      "**/*.md",
+      "**/*.sql",
+      "**/*.sh"
+    ],
+    "maxFileSizeBytes": 5000000
+  },
+  "frontendOrphans": {
+    "enabled": true,
+    "cwd": "HMS-Frontend",
+    "madgeBin": "node_modules/.bin/madge",
+    "entryPath": "src",
+    "extensions": [
+      "ts",
+      "tsx"
+    ]
+  }
+}

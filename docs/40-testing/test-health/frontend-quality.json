@@ -1,0 +1,22 @@
+{
+  "vitest": {
+    "kind": "vitest",
+    "files": 11,
+    "tests": 118,
+    "testsWithExpect": 118,
+    "negativeTests": 36,
+    "hasOnly": [],
+    "hasSkip": [],
+    "missingExpectFiles": []
+  },
+  "playwright": {
+    "kind": "playwright",
+    "files": 23,
+    "tests": 166,
+    "testsWithExpect": 156,
+    "negativeTests": 48,
+    "hasOnly": [],
+    "hasSkip": [],
+    "missingExpectFiles": []
+  }
+}

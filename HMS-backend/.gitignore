@@ -1,0 +1,99 @@
+# ============================================
+# Java/Gradle Build Outputs
+# ============================================
+/build/
+**/.gradle/
+.gradle-local*/
+.gradle-local/
+.gradle-local2/
+.gradle-local3/
+.gradle-local4/
+out/
+bin/
+*.class
+
+# ============================================
+# IDE and Editor Files
+# ============================================
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.factorypath
+.settings/
+
+# ============================================
+# Logs
+# ============================================
+*.log
+logs/
+
+# ============================================
+# OS-specific Files
+# ============================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# ============================================
+# Temporary/Editor Swap Files
+# ============================================
+.tmp/
+*.tmp
+*.temp
+*.bak
+*.backup
+*.orig
+
+# ============================================
+# Environment Files
+# ============================================
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ============================================
+# Docker Deployment Files
+# ============================================
+deploy/ssl/*
+!deploy/ssl/.gitkeep
+
+# ============================================
+# Backup Files
+# ============================================
+backups/
+*.sql.gz
+
+# ============================================
+# Local CI/CD Config
+# ============================================
+.github/local/
+
+# ============================================
+# Windows System Files
+# ============================================
+nul
+CON
+PRN
+AUX
+CLOCK$
+
+# ============================================
+# AI Assistant & Tool Directories
+# ============================================
+.copilot/
+.claude/
+.trae/
+.gemini/
+.opencode/
+
+# ============================================
+# Generated Documentation
+# ============================================
+src/main/resources/docs/
+src/main/resources/swagger/*.md

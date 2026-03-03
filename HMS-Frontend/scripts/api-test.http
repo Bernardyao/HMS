@@ -1,0 +1,197 @@
+# HIS 系统 API 测试文件
+# 需要安装 VS Code REST Client 插件使用
+# 快捷键: Ctrl+Alt+R 发送请求
+
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### ========== 认证接口 ==========
+
+### 1. 用户登录（护士）
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+    "username": "nurse",
+    "password": "<PASSWORD>"
+}
+
+### 保存 Token（自动从上一个响应中提取）
+@token = {{login.response.body.data.token}}
+
+### 2. 验证 Token
+GET {{baseUrl}}/api/auth/validate
+Authorization: Bearer {{token}}
+
+### ========== 基础数据接口 ==========
+
+### 3. 获取科室列表
+# @name getDepartments
+GET {{baseUrl}}/api/common/data/departments
+Authorization: Bearer {{token}}
+
+### 4. 获取医生列表（按科室）
+GET {{baseUrl}}/api/common/data/doctors?deptId=1
+Authorization: Bearer {{token}}
+
+### 5. 查询药品列表（医生视角）
+GET {{baseUrl}}/api/common/medicines?keyword=阿莫西林
+Authorization: Bearer {{token}}
+
+### ========== 护士工作站接口 ==========
+
+### 6. 搜索患者
+GET {{baseUrl}}/api/nurse/patients/search?keyword=张
+Authorization: Bearer {{token}}
+
+### 7. 查询今日挂号列表
+POST {{baseUrl}}/api/nurse/registrations/today
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+    "keyword": ""
+}
+
+### 8. 创建挂号（新患者）
+# @name createRegistration
+POST {{baseUrl}}/api/nurse/registrations
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+    "patientName": "李小明",
+    "idCard": "110101199001011001",
+    "gender": 1,
+    "age": 34,
+    "phone": "13912345678",
+    "deptId": 1,
+    "doctorId": 1,
+    "regFee": 20,
+    "paymentMethod": 3
+}
+
+### 保存挂号ID
+@regId = {{createRegistration.response.body.data.registrationId}}
+@regNo = {{createRegistration.response.body.data.regNo}}
+
+### 9. 查询挂号详情
+GET {{baseUrl}}/api/nurse/registrations/{{regId}}
+Authorization: Bearer {{token}}
+
+### 10. 收取挂号费
+POST {{baseUrl}}/api/nurse/registrations/{{regId}}/pay
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+    "paymentMethod": 3
+}
+
+### 11. 取消挂号
+PUT {{baseUrl}}/api/nurse/registrations/{{regId}}/cancel?reason=患者临时有事
+Authorization: Bearer {{token}}
+
+### ========== 医生工作站接口 ==========
+
+### 12. 医生登录（获取医生token）
+# @name doctorLogin
+POST {{baseUrl}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+    "username": "doctor",
+    "password": "<PASSWORD>"
+}
+
+@doctorToken = {{doctorLogin.response.body.data.token}}
+
+### 13. 查询候诊列表（医生视角）
+GET {{baseUrl}}/api/doctor/waiting-list?showAll=false
+Authorization: Bearer {{doctorToken}}
+
+### 14. 更新就诊状态（接诊）- 状态5表示就诊中
+PUT {{baseUrl}}/api/doctor/registrations/1/status?status=5
+Authorization: Bearer {{doctorToken}}
+
+### 15. 更新就诊状态（完成就诊）- 状态1表示已就诊
+PUT {{baseUrl}}/api/doctor/registrations/1/status?status=1
+Authorization: Bearer {{doctorToken}}
+
+### 16. 查询患者详情
+GET {{baseUrl}}/api/doctor/patients/1
+Authorization: Bearer {{doctorToken}}
+
+### 17. 保存病历
+# @name saveMedicalRecord
+POST {{baseUrl}}/api/doctor/medical-records/save
+Authorization: Bearer {{doctorToken}}
+Content-Type: {{contentType}}
+
+{
+    "registrationId": 1,
+    "patientId": 1,
+    "chiefComplaint": "头痛、发热3天",
+    "presentIllness": "患者3天前开始出现头痛，伴有发热，最高体温38.5℃，自行服用退烧药效果不佳",
+    "pastHistory": "无高血压、糖尿病等慢性病史",
+    "physicalExam": "体温38.2℃，血压120/80mmHg，咽部充血，双肺呼吸音清",
+    "diagnosis": "上呼吸道感染",
+    "treatment": "1. 阿莫西林胶囊 0.5g 口服 每日3次\n2. 对乙酰氨基酚片 0.5g 口服 必要时\n3. 多饮水，注意休息，3天后复诊"
+}
+
+### 保存病历ID
+@recordId = {{saveMedicalRecord.response.body.data.recordId}}
+
+### 18. 根据挂号单查询病历
+GET {{baseUrl}}/api/doctor/medical-records/by-registration/1
+Authorization: Bearer {{doctorToken}}
+
+### 19. 提交病历
+POST {{baseUrl}}/api/doctor/medical-records/{{recordId}}/submit
+Authorization: Bearer {{doctorToken}}
+
+### 20. 创建处方
+# @name createPrescription
+POST {{baseUrl}}/api/doctor/prescriptions/create
+Authorization: Bearer {{doctorToken}}
+Content-Type: {{contentType}}
+
+{
+    "registrationId": 1,
+    "diagnosis": "上呼吸道感染",
+    "items": [
+        {
+            "medicineId": 1,
+            "quantity": 3,
+            "dosage": "每日3次，每次1粒，饭后服用"
+        },
+        {
+            "medicineId": 2,
+            "quantity": 1,
+            "dosage": "必要时服用，每次1片"
+        }
+    ]
+}
+
+### ========== 管理员接口 ==========
+
+### 21. 管理员登录
+# @name adminLogin
+POST {{baseUrl}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+    "username": "admin",
+    "password": "<PASSWORD>"
+}
+
+@adminToken = {{adminLogin.response.body.data.token}}
+
+### 22. 获取用户列表
+GET {{baseUrl}}/api/basic-data/users
+Authorization: Bearer {{adminToken}}
+
+### 23. 获取审计日志
+GET {{baseUrl}}/api/audit/logs
+Authorization: Bearer {{adminToken}}

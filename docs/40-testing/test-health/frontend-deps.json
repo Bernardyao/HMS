@@ -1,0 +1,356 @@
+{
+  "src/app/(auth)/login/page.tsx": [],
+  "src/app/(workstation)/admin/audit-logs/page.tsx": [],
+  "src/app/(workstation)/admin/page.tsx": [],
+  "src/app/(workstation)/admin/reports/page.tsx": [],
+  "src/app/(workstation)/admin/users/page.tsx": [],
+  "src/app/(workstation)/cashier/page.tsx": [],
+  "src/app/(workstation)/cashier/settlement/page.tsx": [],
+  "src/app/(workstation)/doctor/page.tsx": [],
+  "src/app/(workstation)/doctor/records/page.tsx": [],
+  "src/app/(workstation)/error.tsx": [],
+  "src/app/(workstation)/layout.tsx": [],
+  "src/app/(workstation)/nurse/page.tsx": [],
+  "src/app/(workstation)/nurse/patient/search/page.tsx": [],
+  "src/app/(workstation)/nurse/registration/new/form.tsx": [],
+  "src/app/(workstation)/nurse/registration/new/page.tsx": [
+    "src/app/(workstation)/nurse/registration/new/form.tsx"
+  ],
+  "src/app/(workstation)/pharmacist/page.tsx": [],
+  "src/app/global-error.tsx": [],
+  "src/app/globals.css": [
+    "src/app/tw-animate.css"
+  ],
+  "src/app/layout.tsx": [
+    "src/app/globals.css",
+    "src/app/providers.tsx"
+  ],
+  "src/app/page.tsx": [],
+  "src/app/providers.test.ts": [
+    "src/app/providers.tsx"
+  ],
+  "src/app/providers.tsx": [],
+  "src/app/tw-animate.css": [],
+  "src/components/ui/alert-dialog.tsx": [],
+  "src/components/ui/alert.tsx": [],
+  "src/components/ui/avatar.tsx": [],
+  "src/components/ui/badge.tsx": [],
+  "src/components/ui/button.tsx": [],
+  "src/components/ui/calendar.tsx": [],
+  "src/components/ui/card.tsx": [],
+  "src/components/ui/checkbox.tsx": [],
+  "src/components/ui/dialog.tsx": [],
+  "src/components/ui/dropdown-menu.tsx": [],
+  "src/components/ui/form.tsx": [],
+  "src/components/ui/input.tsx": [],
+  "src/components/ui/label.tsx": [],
+  "src/components/ui/pagination.tsx": [],
+  "src/components/ui/popover.tsx": [],
+  "src/components/ui/radio-group.tsx": [],
+  "src/components/ui/scroll-area.tsx": [],
+  "src/components/ui/select.tsx": [],
+  "src/components/ui/separator.tsx": [],
+  "src/components/ui/skeleton.tsx": [],
+  "src/components/ui/sonner.tsx": [
+    "src/components/ui/sonner.tsx"
+  ],
+  "src/components/ui/switch.tsx": [],
+  "src/components/ui/table.tsx": [],
+  "src/components/ui/tabs.tsx": [],
+  "src/components/ui/textarea.tsx": [],
+  "src/features/admin/api/admin-api.test.ts": [
+    "src/features/admin/api/admin-api.ts"
+  ],
+  "src/features/admin/api/admin-api.ts": [
+    "src/features/admin/api/schemas.ts"
+  ],
+  "src/features/admin/api/report-api.test.ts": [
+    "src/features/admin/api/report-api.ts"
+  ],
+  "src/features/admin/api/report-api.ts": [],
+  "src/features/admin/api/schemas.ts": [],
+  "src/features/admin/components/audit-log-detail-dialog.tsx": [],
+  "src/features/admin/components/audit-log-filter.tsx": [],
+  "src/features/admin/components/audit-log-table.tsx": [],
+  "src/features/admin/components/charts/bar-chart.tsx": [],
+  "src/features/admin/components/charts/index.ts": [
+    "src/features/admin/components/charts/bar-chart.tsx",
+    "src/features/admin/components/charts/line-chart.tsx",
+    "src/features/admin/components/charts/pie-chart.tsx"
+  ],
+  "src/features/admin/components/charts/line-chart.tsx": [],
+  "src/features/admin/components/charts/pie-chart.tsx": [],
+  "src/features/admin/components/index.ts": [
+    "src/features/admin/components/audit-log-detail-dialog.tsx",
+    "src/features/admin/components/audit-log-filter.tsx",
+    "src/features/admin/components/audit-log-table.tsx",
+    "src/features/admin/components/report-date-range.tsx",
+    "src/features/admin/components/stats-card.tsx",
+    "src/features/admin/components/user-form-dialog.tsx",
+    "src/features/admin/components/user-table.tsx"
+  ],
+  "src/features/admin/components/report-date-range.tsx": [],
+  "src/features/admin/components/stats-card.tsx": [],
+  "src/features/admin/components/user-form-dialog.tsx": [],
+  "src/features/admin/components/user-table.tsx": [],
+  "src/features/admin/hooks/index.ts": [
+    "src/features/admin/hooks/use-admin.ts",
+    "src/features/admin/hooks/use-reports.ts"
+  ],
+  "src/features/admin/hooks/use-admin.ts": [
+    "src/features/admin/api/admin-api.ts"
+  ],
+  "src/features/admin/hooks/use-reports.ts": [
+    "src/features/admin/api/report-api.ts"
+  ],
+  "src/features/admin/types/index.ts": [
+    "src/features/admin/types/report.ts"
+  ],
+  "src/features/admin/types/report.ts": [],
+  "src/features/auth/api/auth-api.test.ts": [
+    "src/features/auth/api/auth-api.ts"
+  ],
+  "src/features/auth/api/auth-api.ts": [],
+  "src/features/auth/hooks/use-auth.ts": [
+    "src/features/auth/api/auth-api.ts"
+  ],
+  "src/features/auth/index.ts": [
+    "src/features/auth/api/auth-api.ts",
+    "src/features/auth/hooks/use-auth.ts"
+  ],
+  "src/features/cashier/api/adapters.test.ts": [
+    "src/features/cashier/api/adapters.ts"
+  ],
+  "src/features/cashier/api/adapters.ts": [
+    "src/features/cashier/api/schemas.ts"
+  ],
+  "src/features/cashier/api/cashier-api.test.ts": [
+    "src/features/cashier/api/cashier-api.ts",
+    "src/features/cashier/api/schemas.ts"
+  ],
+  "src/features/cashier/api/cashier-api.ts": [
+    "src/features/cashier/api/adapters.ts",
+    "src/features/cashier/api/schemas.ts"
+  ],
+  "src/features/cashier/api/index.ts": [
+    "src/features/cashier/api/adapters.ts",
+    "src/features/cashier/api/cashier-api.ts",
+    "src/features/cashier/api/schemas.ts"
+  ],
+  "src/features/cashier/api/schemas.ts": [],
+  "src/features/cashier/components/charge-detail-dialog.tsx": [
+    "src/features/cashier/api/schemas.ts"
+  ],
+  "src/features/cashier/components/create-charge-dialog.tsx": [
+    "src/features/cashier/api/schemas.ts"
+  ],
+  "src/features/cashier/components/index.ts": [
+    "src/features/cashier/components/charge-detail-dialog.tsx",
+    "src/features/cashier/components/create-charge-dialog.tsx",
+    "src/features/cashier/components/payment-dialog.tsx",
+    "src/features/cashier/components/pending-bills-table.tsx"
+  ],
+  "src/features/cashier/components/payment-dialog.tsx": [
+    "src/features/cashier/api/schemas.ts"
+  ],
+  "src/features/cashier/components/pending-bills-table.tsx": [
+    "src/features/cashier/api/schemas.ts"
+  ],
+  "src/features/cashier/hooks/index.ts": [
+    "src/features/cashier/hooks/query-keys.ts",
+    "src/features/cashier/hooks/use-cashier-queries.ts"
+  ],
+  "src/features/cashier/hooks/query-keys.ts": [],
+  "src/features/cashier/hooks/use-cashier-queries.ts": [
+    "src/features/cashier/api/cashier-api.ts",
+    "src/features/cashier/api/schemas.ts",
+    "src/features/cashier/hooks/query-keys.ts"
+  ],
+  "src/features/doctor/api/adapters.test.ts": [
+    "src/features/doctor/api/adapters.ts"
+  ],
+  "src/features/doctor/api/adapters.ts": [
+    "src/features/doctor/api/schemas.ts"
+  ],
+  "src/features/doctor/api/doctor-api.test.ts": [
+    "src/features/doctor/api/doctor-api.ts"
+  ],
+  "src/features/doctor/api/doctor-api.ts": [
+    "src/features/doctor/api/adapters.ts",
+    "src/features/doctor/api/schemas.ts"
+  ],
+  "src/features/doctor/api/schemas.ts": [],
+  "src/features/doctor/components/diagnosis-workbench.tsx": [
+    "src/features/doctor/api/schemas.ts",
+    "src/features/doctor/components/medical-record-form.tsx",
+    "src/features/doctor/components/patient-detail-card.tsx",
+    "src/features/doctor/components/prescription-form.tsx",
+    "src/features/doctor/hooks/use-doctor-queries.ts"
+  ],
+  "src/features/doctor/components/medical-record-form.tsx": [],
+  "src/features/doctor/components/patient-detail-card.tsx": [
+    "src/features/doctor/api/schemas.ts"
+  ],
+  "src/features/doctor/components/prescription-form.tsx": [
+    "src/features/doctor/api/schemas.ts"
+  ],
+  "src/features/doctor/components/waiting-list-table.tsx": [
+    "src/features/doctor/api/schemas.ts"
+  ],
+  "src/features/doctor/hooks/query-keys.ts": [],
+  "src/features/doctor/hooks/use-doctor-queries.ts": [
+    "src/features/doctor/api/doctor-api.ts",
+    "src/features/doctor/api/schemas.ts",
+    "src/features/doctor/hooks/query-keys.ts"
+  ],
+  "src/features/nurse/api/registration.test.ts": [
+    "src/features/nurse/api/registration.ts",
+    "src/features/nurse/types.ts"
+  ],
+  "src/features/nurse/api/registration.ts": [
+    "src/features/nurse/types.ts"
+  ],
+  "src/features/nurse/api/registrations.test.ts": [
+    "src/features/nurse/api/registrations.ts"
+  ],
+  "src/features/nurse/api/registrations.ts": [
+    "src/features/nurse/types.ts"
+  ],
+  "src/features/nurse/components/cancel-dialog.tsx": [],
+  "src/features/nurse/components/index.ts": [
+    "src/features/nurse/components/cancel-dialog.tsx",
+    "src/features/nurse/components/payment-dialog.tsx",
+    "src/features/nurse/components/refund-dialog.tsx",
+    "src/features/nurse/components/registration-detail-dialog.tsx",
+    "src/features/nurse/components/registration-form-dialog.tsx",
+    "src/features/nurse/components/registrations-table.tsx"
+  ],
+  "src/features/nurse/components/payment-dialog.tsx": [
+    "src/features/nurse/types.ts"
+  ],
+  "src/features/nurse/components/refund-dialog.tsx": [],
+  "src/features/nurse/components/registration-detail-dialog.tsx": [
+    "src/features/nurse/components/payment-dialog.tsx"
+  ],
+  "src/features/nurse/components/registration-form-dialog.tsx": [
+    "src/features/nurse/types.ts"
+  ],
+  "src/features/nurse/components/registrations-table.tsx": [
+    "src/features/nurse/types.ts"
+  ],
+  "src/features/nurse/hooks/index.ts": [
+    "src/features/nurse/hooks/query-keys.ts",
+    "src/features/nurse/hooks/use-nurse-queries.ts"
+  ],
+  "src/features/nurse/hooks/query-keys.ts": [],
+  "src/features/nurse/hooks/use-nurse-queries.ts": [
+    "src/features/nurse/api/registrations.ts",
+    "src/features/nurse/hooks/query-keys.ts",
+    "src/features/nurse/types.ts"
+  ],
+  "src/features/nurse/types.test.ts": [
+    "src/features/nurse/types.ts"
+  ],
+  "src/features/nurse/types.ts": [],
+  "src/features/pharmacist/api/adapters.test.ts": [
+    "src/features/pharmacist/api/adapters.ts"
+  ],
+  "src/features/pharmacist/api/adapters.ts": [
+    "src/features/pharmacist/api/schemas.ts"
+  ],
+  "src/features/pharmacist/api/index.ts": [
+    "src/features/pharmacist/api/adapters.ts",
+    "src/features/pharmacist/api/pharmacist-api.ts",
+    "src/features/pharmacist/api/schemas.ts"
+  ],
+  "src/features/pharmacist/api/pharmacist-api.test.ts": [
+    "src/features/pharmacist/api/pharmacist-api.ts"
+  ],
+  "src/features/pharmacist/api/pharmacist-api.ts": [
+    "src/features/pharmacist/api/adapters.ts",
+    "src/features/pharmacist/api/schemas.ts"
+  ],
+  "src/features/pharmacist/api/schemas.ts": [],
+  "src/features/pharmacist/components/dispense-dialog.tsx": [
+    "src/features/pharmacist/api/schemas.ts"
+  ],
+  "src/features/pharmacist/components/index.ts": [
+    "src/features/pharmacist/components/dispense-dialog.tsx",
+    "src/features/pharmacist/components/pending-prescriptions-table.tsx",
+    "src/features/pharmacist/components/prescription-detail-dialog.tsx",
+    "src/features/pharmacist/components/return-medicine-dialog.tsx"
+  ],
+  "src/features/pharmacist/components/pending-prescriptions-table.tsx": [
+    "src/features/pharmacist/api/schemas.ts"
+  ],
+  "src/features/pharmacist/components/prescription-detail-dialog.tsx": [
+    "src/features/pharmacist/api/schemas.ts"
+  ],
+  "src/features/pharmacist/components/return-medicine-dialog.tsx": [
+    "src/features/pharmacist/api/schemas.ts"
+  ],
+  "src/features/pharmacist/hooks/index.ts": [
+    "src/features/pharmacist/hooks/query-keys.ts",
+    "src/features/pharmacist/hooks/use-pharmacist-queries.ts"
+  ],
+  "src/features/pharmacist/hooks/query-keys.ts": [],
+  "src/features/pharmacist/hooks/use-pharmacist-queries.ts": [
+    "src/features/pharmacist/api/pharmacist-api.ts",
+    "src/features/pharmacist/api/schemas.ts",
+    "src/features/pharmacist/hooks/query-keys.ts"
+  ],
+  "src/middleware.ts": [],
+  "src/shared/api/adapters.test.ts": [
+    "src/shared/api/adapters.ts"
+  ],
+  "src/shared/api/adapters.ts": [
+    "src/shared/api/schemas.ts"
+  ],
+  "src/shared/api/auth-session.ts": [],
+  "src/shared/api/basic-data.test.ts": [
+    "src/shared/api/basic-data.ts"
+  ],
+  "src/shared/api/basic-data.ts": [],
+  "src/shared/api/client.ts": [],
+  "src/shared/api/contract.ts": [],
+  "src/shared/api/error-codes.ts": [],
+  "src/shared/api/errors.test.ts": [
+    "src/shared/api/errors.ts"
+  ],
+  "src/shared/api/errors.ts": [],
+  "src/shared/api/request.test.ts": [
+    "src/shared/api/errors.ts",
+    "src/shared/api/request.ts"
+  ],
+  "src/shared/api/request.ts": [],
+  "src/shared/api/schemas.ts": [],
+  "src/shared/api/validation.test.ts": [
+    "src/shared/api/validation.ts"
+  ],
+  "src/shared/api/validation.ts": [],
+  "src/shared/hooks/use-basic-data.ts": [],
+  "src/shared/hooks/use-debounce.test.ts": [
+    "src/shared/hooks/use-debounce.ts"
+  ],
+  "src/shared/hooks/use-debounce.ts": [],
+  "src/shared/lib/currency.test.ts": [
+    "src/shared/lib/currency.ts"
+  ],
+  "src/shared/lib/currency.ts": [],
+  "src/shared/lib/logger.ts": [],
+  "src/shared/lib/storage.test.ts": [
+    "src/shared/lib/storage.ts"
+  ],
+  "src/shared/lib/storage.ts": [
+    "src/shared/lib/logger.ts"
+  ],
+  "src/shared/lib/utils.test.ts": [
+    "src/shared/lib/utils.ts"
+  ],
+  "src/shared/lib/utils.ts": [],
+  "src/shared/types/auth.ts": [],
+  "src/shared/types/prescription.ts": [],
+  "src/test/setup.ts": [],
+  "src/widgets/layout/workstation-header.tsx": [],
+  "src/widgets/layout/workstation-sidebar.tsx": []
+}

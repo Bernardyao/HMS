@@ -1,0 +1,633 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.1' // 使用较新的稳定版
+    id 'io.spring.dependency-management' version '1.1.4'
+    id 'jacoco'  // JaCoCo代码覆盖率插件
+
+    // 代码质量插件
+    id 'checkstyle'
+    id 'pmd'
+    id 'com.github.spotbugs' version '6.0.9'
+    id 'org.owasp.dependencycheck' version '10.0.4'
+    id 'com.diffplug.spotless' version '6.25.0'
+    id 'info.solidsoft.pitest' version '1.15.0'
+}
+
+group = 'com.his'
+version = '0.0.1-SNAPSHOT'
+
+configurations.all {
+    resolutionStrategy.eachDependency { DependencyResolveDetails details ->
+        if (details.requested.group == 'com.h2database' && details.requested.name == 'h2') {
+            details.useVersion '2.1.214'
+            details.because 'Gradle 8.2 fails to process H2 2.2.224 multi-release JAR'
+        }
+        // 排除Janino依赖以加快启动速度
+        if (details.requested.group == 'org.codehaus.janino') {
+            details.useTarget 'org.codehaus.janino:janino:3.1.12'
+            details.because 'Janino causes slow startup, using fixed version'
+        }
+    }
+    // 排除Janino相关依赖
+    exclude group: 'org.codehaus.janino', module: 'janino'
+    exclude group: 'org.codehaus.janino', module: 'commons-compiler'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+// 编译配置：添加 -parameters 标志以保留参数名
+tasks.withType(JavaCompile) {
+    options.compilerArgs += ['-parameters']
+}
+
+spotless {
+    java {
+        target 'src/main/java/**/*.java', 'src/test/java/**/*.java'
+        importOrder('java', 'javax', 'jakarta', 'org', 'com', 'io', 'lombok', '', '\\#')
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
+
+repositories {
+
+    mavenCentral() // 从中央仓库下载
+}
+
+dependencies {
+    // 1. Web 模块 (提供 REST API)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // 2. JPA (提供数据库操作, 解决 javax.persistence 报错)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // 3. PostgreSQL 驱动
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // 4. Lombok (解决 lombok 报错)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // 5. Jakarta Bean Validation (数据验证)
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // 6. Spring Security (安全认证)
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // 7. JWT (JSON Web Token)
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.3'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.3'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.3'
+
+    // 8. OpenAPI API 依赖（不引入文档 UI 静态资源，避免前端资产漏洞进入后端产物）
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-api:2.3.0'
+
+    // 9. Flyway (数据库迁移)
+    implementation 'org.flywaydb:flyway-core:9.22.3'
+
+    // 10. Micrometer (指标监控)
+    implementation 'io.micrometer:micrometer-core'
+
+    // 11. Spring Boot Actuator (健康检查)
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // 12. Janino (Logback 条件日志编译)
+    implementation 'org.codehaus.janino:janino:3.1.12'
+
+    // 测试依赖
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation 'org.codehaus.janino:janino:3.1.12'  // 测试环境也需要Janino
+    testImplementation('com.h2database:h2') {
+        version {
+            strictly '2.1.214'
+        }
+    }
+
+    // ArchUnit (架构测试)
+    testImplementation 'com.tngtech.archunit:archunit:1.3.0'
+}
+
+bootJar {
+    layered {
+        enabled = true
+    }
+}
+
+// ============================================
+// JaCoCo 代码覆盖率配置
+// ============================================
+
+// ============================================
+// JaCoCo 覆盖率排除配置（统一管理）
+// ============================================
+
+// 基础设施代码包路径定义（唯一的配置源）
+ext.jacocoExcludedPackages = [
+    'com.his.config',      // 配置类
+    'com.his.dto',         // 数据传输对象
+    'com.his.vo',          // 视图对象
+    'com.his.entity',      // JPA实体类
+    'com.his.enums',       // 枚举类
+    'com.his.exception',   // 异常类
+    'com.his.monitoring',  // 监控类
+    'com.his.scheduled',   // 定时任务
+    'com.his.log.aspect',  // AOP切面
+    'com.his.log.filter',  // 过滤器
+]
+
+// 特殊类文件排除
+ext.jacocoExcludedClasses = [
+    'com.his.HisApplication'  // 主程序入口
+]
+
+
+
+// 生成类名格式（用于 test.jacoco.excludes）
+ext.jacocoClassExcludes = jacocoExcludedPackages.collect { "${it}.*" } + jacocoExcludedClasses
+
+// 生成文件路径格式（用于 afterEvaluate）
+ext.jacocoFileExcludes = jacocoExcludedPackages.collect { pkg ->
+    "**/${pkg.replace('.', '/')}/**"
+} + ['**/HisApplication.class']
+
+jacoco {
+    toolVersion = "0.8.11"
+    reportsDirectory = layout.buildDirectory.dir('reports/jacoco')
+}
+
+tasks.named('test') {
+    useJUnitPlatform {
+        excludeTags 'postgres'
+    }
+    finalizedBy jacocoTestReport
+
+    setIgnoreFailures(false)
+
+    maxParallelForks = Math.max(1, (Runtime.runtime.availableProcessors() / 2) as int)
+
+    jacoco {
+        enabled = true
+        includes = ['com.his.*']
+        excludes = jacocoClassExcludes
+    }
+}
+
+// 生成JaCoCo测试报告
+jacocoTestReport {
+    dependsOn test
+
+    reports {
+        xml.required = true   // XML报告（用于CI/CD）
+        html.required = true  // HTML报告（用于本地查看）
+        csv.required = false
+    }
+
+    afterEvaluate {
+        getClassDirectories().setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: jacocoFileExcludes)
+        }))
+
+        // 排除未使用的方法（方法级别排除）
+        // 注意：JaCoCo不支持直接排除方法，但可以通过注解@Generated或配置实现
+        // 这里我们通过排除整个类中的未使用方法来模拟
+        // 更好的方式是使用@Suppress("unused")注解，JaCoCo会自动忽略
+    }
+}
+
+// JaCoCo 覆盖率验证（失败条件）
+jacocoTestCoverageVerification {
+    dependsOn test
+    mustRunAfter classes
+
+    violationRules {
+        // 整体覆盖率要求（基于实际业务代码水平）
+        rule {
+            enabled = true
+            element = 'BUNDLE'
+            limit {
+                counter = 'LINE'
+                value = 'COVEREDRATIO'
+                minimum = 0.75  // 75%行覆盖率（实际77%）
+            }
+            limit {
+                counter = 'BRANCH'
+                value = 'COVEREDRATIO'
+                minimum = 0.60  // 60%分支覆盖率（实际61%）
+            }
+        }
+
+        // Service 层覆盖率要求
+        rule {
+            enabled = true
+            element = 'PACKAGE'
+            includes = ['com.his.service.*']
+            limit {
+                counter = 'LINE'
+                value = 'COVEREDRATIO'
+                minimum = 0.75  // Service层要求75%（实际80%）
+            }
+        }
+
+        // Controller 层覆盖率要求
+        rule {
+            enabled = true
+            element = 'PACKAGE'
+            includes = ['com.his.controller.*']
+            limit {
+                counter = 'LINE'
+                value = 'COVEREDRATIO'
+                minimum = 0.60  // Controller层要求60%（实际64%）
+            }
+        }
+    }
+
+    // 从验证中排除基础设施代码（与 jacocoTestReport 保持一致）
+    afterEvaluate {
+        getClassDirectories().setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: jacocoFileExcludes)
+        }))
+    }
+}
+
+// 关联验证任务：check任务包含覆盖率验证
+check.dependsOn jacocoTestCoverageVerification
+
+tasks.register('integrationTest', Test) {
+    group = 'verification'
+    description = '运行集成测试（*IntegrationTest* / integration 包）'
+
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
+    useJUnitPlatform {
+        includeTags 'postgres'
+    }
+
+    maxParallelForks = 1
+
+    shouldRunAfter tasks.named('test')
+
+    onlyIf { System.getenv('RUN_INTEGRATION_TESTS') == 'true' }
+}
+
+pitest {
+    pitestVersion = '1.15.0'
+    testPlugin = 'junit5'
+
+    targetClasses = [
+            'com.his.service.*',
+            'com.his.util.*',
+            'com.his.common.*'
+    ]
+    excludedClasses = [
+            'com.his.HisApplication*'
+    ]
+    excludedTestClasses = [
+            '*IntegrationTest*'
+    ]
+
+    threads = Math.max(1, Runtime.runtime.availableProcessors() - 1)
+    outputFormats = ['HTML', 'XML']
+    timestampedReports = false
+
+    mutationThreshold = 95
+    testStrengthThreshold = 95
+}
+
+// ============================================
+// JavaDoc 生成配置
+// ============================================
+
+tasks.withType(Javadoc) {
+    enabled = true
+    options.encoding = 'UTF-8'
+    options.docEncoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+
+    if (JavaVersion.current().isJava9Compatible()) {
+        options.addBooleanOption('html5', true)
+    }
+
+    options.memberLevel = JavadocMemberLevel.PROTECTED
+    options.windowTitle = 'HIS 系统API文档'
+    options.docTitle = '<h1>HIS 医院信息系统 API文档</h1>'
+
+    // 添加doclint选项以放宽JavaDoc检查（允许HTML中的中文和复杂格式）
+    if (JavaVersion.current().isJava8Compatible()) {
+        options.addStringOption('Xdoclint:none', '-quiet')
+    }
+}
+
+// 生成API文档任务（仅包含Service和Controller）
+tasks.register('generateApiDocs', Javadoc) {
+    description = '生成API文档（仅包含Service和Controller）'
+    group = 'documentation'
+
+    source = sourceSets.main.allJava
+    include('com/his/service/**')
+    include('com/his/controller/**')
+    include('com/his/common/**')
+    include('com/his/config/**')
+
+    exclude('**/dto/**')
+    exclude('**/vo/**')
+    exclude('**/entity/**')
+
+    destinationDir = file("$buildDir/docs/javadoc-api")
+    classpath = sourceSets.main.compileClasspath
+}
+
+// 生成完整JavaDoc任务
+tasks.register('generateFullDocs', Javadoc) {
+    description = '生成完整JavaDoc文档（包含所有类）'
+    group = 'documentation'
+
+    source = sourceSets.main.allJava
+    destinationDir = file("$buildDir/docs/javadoc-full")
+    classpath = sourceSets.main.compileClasspath
+}
+
+// ============================================
+// 代码质量工具配置
+// ============================================
+
+// Checkstyle 配置
+checkstyle {
+    toolVersion = '10.12.5'
+    configFile = file('config/checkstyle/checkstyle.xml')
+    configProperties = ['suppressionsFile': file('config/checkstyle/suppressions.xml')]
+    ignoreFailures = false
+    maxWarnings = 999  // 允许合理的代码风格（如 Repository 方法名使用下划线）
+}
+
+// PMD 配置
+pmd {
+    toolVersion = '6.55.0'
+    ruleSetFiles = files('config/pmd/pmd.xml')
+    ruleSets = []
+    ignoreFailures = false
+}
+
+// SpotBugs 配置
+spotbugs {
+    toolVersion = '4.8.3'
+    ignoreFailures = false  // 强制检查，不允许任何警告通过
+    excludeFilter = file('config/spotbugs/spotbugs.xml')
+    reportsDir = file("$buildDir/reports/spotbugs")
+}
+
+// OWASP Dependency-Check 配置
+dependencyCheck {
+    format = 'all'
+    suppressionFile = 'config/dependency-check/suppressions.xml'
+    failBuildOnCVSS = 7.0  // HIGH 及以上级别失败
+    analyzedTypes = ['jar']
+    def nvdApiKey = System.getenv('NVD_API_KEY')
+    def disableDcUpdate = "true".equalsIgnoreCase(System.getenv('DEPENDENCY_CHECK_DISABLE_UPDATE'))
+    autoUpdate = !disableDcUpdate
+
+    // 建议在 CI 设置 NVD_API_KEY，降低限流风险
+    nvd {
+        apiKey = nvdApiKey
+    }
+
+    analyzers {
+        // 本地环境经常因 OSS Index 凭据导致 401，禁用该分析器避免任务直接失败
+        ossIndexEnabled = false
+    }
+
+    // 国内环境优化：简化配置，避免NVD连接问题
+    // 构建失败时，可使用环境变量跳过：export DEPENDENCY_CHECK_SKIP_JNI=true
+}
+
+// ============================================
+// 测试健康度与依赖图谱（报告生成）
+// ============================================
+
+tasks.register('generateTestHealthReport') {
+    group = 'verification'
+    description = '生成测试健康度报告（用例数/耗时/慢用例/覆盖率）'
+    dependsOn test, jacocoTestReport
+
+    doLast {
+        def outDir = file("$buildDir/reports/test-health")
+        outDir.mkdirs()
+
+        def junitDir = file("$buildDir/test-results/test")
+        def summary = [
+                tests     : 0,
+                failures  : 0,
+                errors    : 0,
+                skipped   : 0,
+                timeSeconds: 0.0,
+                slowTests : []
+        ]
+
+        if (junitDir.exists()) {
+            junitDir.eachFileMatch(~/TEST-.*\.xml/) { f ->
+                def xml = new XmlSlurper().parse(f)
+                summary.tests += (xml.@tests.text() ?: '0') as int
+                summary.failures += (xml.@failures.text() ?: '0') as int
+                summary.errors += (xml.@errors.text() ?: '0') as int
+                summary.skipped += (xml.@skipped.text() ?: '0') as int
+                summary.timeSeconds += (xml.@time.text() ?: '0') as double
+
+                xml.testcase.each { tc ->
+                    def t = (tc.@time.text() ?: '0') as double
+                    if (t > 2.0) {
+                        summary.slowTests << [
+                                className: tc.@classname.text(),
+                                name     : tc.@name.text(),
+                                timeSeconds: t
+                        ]
+                    }
+                }
+            }
+        }
+
+        summary.slowTests = summary.slowTests.sort { a, b -> b.timeSeconds <=> a.timeSeconds }.take(20)
+
+        def jacocoXml = file("$buildDir/reports/jacoco/test/jacocoTestReport.xml")
+        def coverage = [
+                lineCoveredRatio  : null,
+                branchCoveredRatio: null
+        ]
+        if (jacocoXml.exists()) {
+            def xmlText = jacocoXml.getText('UTF-8').replaceFirst(/(?s)<!DOCTYPE.*?>/, '')
+            def xml = new XmlSlurper().parseText(xmlText)
+            def counters = xml.counter
+            def line = counters.find { it.@type.text() == 'LINE' }
+            def branch = counters.find { it.@type.text() == 'BRANCH' }
+
+            if (line) {
+                def missed = (line.@missed.text() ?: '0') as double
+                def covered = (line.@covered.text() ?: '0') as double
+                coverage.lineCoveredRatio = (missed + covered) > 0 ? (covered / (missed + covered)) : null
+            }
+            if (branch) {
+                def missed = (branch.@missed.text() ?: '0') as double
+                def covered = (branch.@covered.text() ?: '0') as double
+                coverage.branchCoveredRatio = (missed + covered) > 0 ? (covered / (missed + covered)) : null
+            }
+        }
+
+        def report = [
+                junit : summary,
+                jacoco: coverage
+        ]
+
+        def jsonText = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(report))
+        file("$outDir/backend-test-health.json").text = jsonText
+
+        def md = []
+        md << '# HMS 后端测试健康度快照（自动生成）'
+        md << ''
+        md << '## 统计'
+        md << "- JUnit：tests=${summary.tests} failures=${summary.failures} errors=${summary.errors} skipped=${summary.skipped} time=${String.format('%.2fs', summary.timeSeconds)}"
+        if (coverage.lineCoveredRatio != null) {
+            md << "- JaCoCo：line=${String.format('%.2f%%', coverage.lineCoveredRatio * 100)} branch=${coverage.branchCoveredRatio != null ? String.format('%.2f%%', coverage.branchCoveredRatio * 100) : 'n/a'}"
+        } else {
+            md << "- JaCoCo：n/a"
+        }
+        md << ''
+        md << '## 慢用例（>2s，Top20）'
+        if (!summary.slowTests || summary.slowTests.isEmpty()) {
+            md << '- 无'
+        } else {
+            summary.slowTests.each { t ->
+                md << "- ${String.format('%.2fs', t.timeSeconds)} ${t.className}#${t.name}"
+            }
+        }
+        md << ''
+        md << '## 原始数据'
+        md << "- $buildDir/test-results/test"
+        md << "- $buildDir/reports/jacoco/test/jacocoTestReport.xml"
+        md << ''
+
+        file("$outDir/backend-test-health.md").text = md.join('\n')
+    }
+}
+
+tasks.register('generateDepsGraph') {
+    group = 'verification'
+    description = '生成后端依赖图谱（jdeps dotoutput）'
+    dependsOn assemble
+
+    doLast {
+        def outDir = file("$buildDir/reports/deps")
+        outDir.mkdirs()
+
+        def jars = fileTree("$buildDir/libs").matching {
+            include('*.jar')
+            exclude('*plain.jar')
+        }.files.toList().sort { a, b -> b.lastModified() <=> a.lastModified() }
+
+        if (jars.isEmpty()) {
+            throw new GradleException("No jar found under $buildDir/libs")
+        }
+
+        def jar = jars.first()
+        def logFile = file("$outDir/jdeps-summary.txt")
+
+        def baos = new ByteArrayOutputStream()
+        exec {
+            commandLine 'jdeps', '--multi-release', '17', '-recursive', '-summary', jar.absolutePath
+            standardOutput = baos
+            errorOutput = baos
+            ignoreExitValue = true
+        }
+        logFile.text = baos.toString('UTF-8')
+
+        exec {
+            commandLine 'jdeps', '--multi-release', '17', '-recursive', '-dotoutput', outDir.absolutePath, jar.absolutePath
+            ignoreExitValue = true
+        }
+    }
+}
+
+tasks.register('verifyTestQuality') {
+    group = 'verification'
+    description = '校验测试代码质量（禁止 Thread.sleep/System.out/err）'
+
+    doLast {
+        def violations = []
+        fileTree('src/test/java').matching { include '**/*.java' }.files.each { f ->
+            def text = f.getText('UTF-8')
+            if (text.contains('Thread.sleep(')) {
+                violations << "${f}: Thread.sleep("
+            }
+            if (text =~ /System\.(out|err)\./) {
+                violations << "${f}: System.(out|err)"
+            }
+        }
+        if (!violations.isEmpty()) {
+            throw new GradleException("Test quality violations:\n" + violations.join('\n'))
+        }
+    }
+}
+
+tasks.register('verifyNegativePathRatio') {
+    group = 'verification'
+    description = '校验负面路径测试占比（>=30%）'
+
+    doLast {
+        def total = 0
+        def negative = 0
+
+        def negativeCodePatterns = [
+                'assertThrows(',
+                'isBadRequest()',
+                'isUnauthorized()',
+                'isForbidden()',
+                'isNotFound()',
+                'is4xxClientError()',
+                'is5xxServerError()'
+        ]
+
+        def negativeNameHints = [
+                '异常',
+                '失败',
+                '无效',
+                '不存在',
+                '未授权',
+                '无权限',
+                '越权',
+                '边界',
+                '重复',
+                '非法'
+        ]
+
+        fileTree('src/test/java').matching { include '**/*.java' }.files.each { f ->
+            def text = f.getText('UTF-8')
+            def chunks = text.split(/@Test\b|@ParameterizedTest\b|@RepeatedTest\b/)
+            if (chunks.length <= 1) {
+                return
+            }
+
+            for (int i = 1; i < chunks.length; i++) {
+                total += 1
+                def window = chunks[i].take(2500)
+
+                def isNegativeByCode = negativeCodePatterns.any { p -> window.contains(p) }
+                def isNegativeByName = negativeNameHints.any { h -> window.contains(h) }
+
+                if (isNegativeByCode || isNegativeByName) {
+                    negative += 1
+                }
+            }
+        }
+
+        def ratio = total > 0 ? (negative / (double) total) : 0.0
+        if (ratio < 0.30) {
+            throw new GradleException(String.format("Negative-path test ratio is below 30%%: %.2f%% (%d/%d)", ratio * 100, negative, total))
+        }
+    }
+}
+
+check.dependsOn verifyTestQuality
+check.dependsOn verifyNegativePathRatio
